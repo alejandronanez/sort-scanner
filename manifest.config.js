@@ -16,11 +16,13 @@ export default defineManifest({
   },
   content_scripts: [{
     js: ['src/content/main.js'],
-    matches: ['https://*/*'],
+    matches: ['http://*/*', 'https://*/*'],
+    run_at: 'document_idle',
   }],
   permissions: [
     'sidePanel',
     'contentSettings',
+    'tabs',
   ],
   side_panel: {
     default_path: 'src/sidepanel/index.html',
